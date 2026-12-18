@@ -127,8 +127,8 @@ prisma/                   # schema.prisma + seed.ts
 ## Screenshots
 
 | Dashboard | Document detail | RAG chat with citations |
-| --------- | --------------- | ----------------------- |
-| _TODO_    | _TODO_          | _TODO_                  |
+| ---------- | --------------- | ----------------------- |
+| `docs/screenshots/landing.png` | `docs/screenshots/document-detail.png` | `docs/screenshots/rag-chat.png` |
 
 ---
 
