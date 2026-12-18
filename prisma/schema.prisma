@@ -1,0 +1,66 @@
+// NOTE: SQLite does not support Prisma enums; we use string fields with
+// application-level validation (Zod) so the schema ports cleanly to Postgres.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  // For local SQLite we pin the file so a stray DATABASE_URL in the shell
+  // environment can never redirect the data elsewhere.
+  // To migrate to Postgres: restore `url = env("DATABASE_URL")` and change provider.
+  url      = "file:./dev.db"
+}
+
+model Document {
+  id           String        @id @default(cuid())
+  filename     String
+  sizeBytes    Int
+  mimeType     String        @default("application/pdf")
+  status       String        @default("UPLOADED") // UPLOADED|ANALYZING|ANALYZED|FAILED
+  docType      String?       // INVOICE|GENERIC
+  errorMessage String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  extractedData ExtractedData?
+  chunks        Chunk[]
+  messages      ChatMessage[]
+
+  @@index([status])
+  @@index([docType])
+}
+
+model ExtractedData {
+  id              String   @id @default(cuid())
+  documentId      String   @unique
+  document        Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  // JSON string validated with Zod before persisting (SQLite has no Json type)
+  dataJson        String
+  nivelConfianza  Float
+  provider        String   @default("mock")
+  createdAt       DateTime @default(now())
+}
+
+model Chunk {
+  id         String   @id @default(cuid())
+  documentId String
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  index      Int
+  content    String
+  page       Int?
+
+  @@index([documentId])
+}
+
+model ChatMessage {
+  id         String   @id @default(cuid())
+  documentId String
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  role       String
+  content    String
+  citations  String   @default("[]") // JSON string of Citation[]
+  createdAt  DateTime @default(now())
+
+  @@index([documentId])
+}

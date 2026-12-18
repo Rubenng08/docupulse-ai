@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# next
+.next/
+out/
+
+# env
+.env
+.env.local
+.env*.local
+
+# database
+*.db
+*.db-journal
+
+# uploaded files
+uploads/*
+!uploads/.gitkeep
+
+# test coverage
+coverage/
+
+# misc
+*.tsbuildinfo
+.DS_Store
