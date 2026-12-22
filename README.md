@@ -126,11 +126,13 @@ prisma/                   # schema.prisma + seed.ts
 
 ## Screenshots
 
-| Dashboard | Document detail | RAG chat with citations |
-| ---------- | --------------- | ----------------------- |
-| `docs/screenshots/landing.png` | `docs/screenshots/document-detail.png` | `docs/screenshots/rag-chat.png` |
+| Dashboard | Document detail | RAG chat with citations | Export history |
+| ---------- | --------------- | ----------------------- | -------------- |
+| `docs/screenshots/landing.png` | `docs/screenshots/document-detail.png` | `docs/screenshots/rag-chat.png` | `docs/screenshots/exports-history.png` |
 
----
+## License
+
+MIT License © 2026 Rubenng08 — see [LICENSE](./LICENSE).
 
 ## Sección en español
 
