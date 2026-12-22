@@ -128,7 +128,7 @@ prisma/                   # schema.prisma + seed.ts
 
 | Dashboard | Document detail | RAG chat with citations | Export history |
 | ---------- | --------------- | ----------------------- | -------------- |
-| `docs/screenshots/landing.png` | `docs/screenshots/document-detail.png` | `docs/screenshots/rag-chat.png` | `docs/screenshots/exports-history.png` |
+| ![Landing](docs/screenshots/landing.png) | ![Document detail](docs/screenshots/document-detail.png) | ![RAG chat](docs/screenshots/rag-chat.png) | ![Exports history](docs/screenshots/exports-history.png) |
 
 ## License
 
